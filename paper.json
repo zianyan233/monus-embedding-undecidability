@@ -15,5 +15,6 @@
   "tex": "paper/main.tex",
   "abstract": "For finite naturally ordered unital semirings presented by full operation tables, deciding embeddability into a semiring with monus is undecidable, both with unrestricted targets and with finite targets. The proof encodes a finite partial group diagram and constructs a finite source requiring an infinite target. Multiplication need not commute; no claim is made about finite commutative-only inputs.",
   "verification": "Independently checked Lean 4.33.1 proof of bounded-table reductions and finite-source separation, 21 modules and 98 standard-only axiom probes. Hirsch\u2013Jackson undecidability and meta-computability are invoked in prose.",
-  "aiDisclosure": "AI tools assisted exploration, writing, and formal verification. This preprint is not represented as peer reviewed."
+  "aiDisclosure": "AI tools assisted exploration, writing, and formal verification. This preprint is not represented as peer reviewed.",
+  "doi": "10.5281/zenodo.25130041"
 }

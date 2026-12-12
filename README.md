@@ -1,5 +1,7 @@
 # Undecidability of Embedding Finite Semirings in Semirings with Monus
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25130041.svg)](https://doi.org/10.5281/zenodo.25130041)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Research preprint · 12 December 2026
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Verified oracle reduction](lean/Query.lean) · [Infinite-target example](lean/Separation.lean) · [Result metadata](RESULT.json)
