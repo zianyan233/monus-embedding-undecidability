@@ -1,0 +1,7 @@
+C_1: all diagram identities, color sandwich zeros, hole coarsening, and 120 seeded intermediate-word samples
+C_3: all diagram identities, color sandwich zeros, hole coarsening, and 120 seeded intermediate-word samples
+C_5: all diagram identities, color sandwich zeros, hole coarsening, and 120 seeded intermediate-word samples
+order 1 copies 4 worlds 52 capped products 309 triple-defect words 27 squares 1 all passed
+order 6 copies 4 worlds 312 capped products 414 triple-defect words 27 squares 9 all passed
+BS square: all 36 entries verified; 21 product values; periods 12 x 18.
+PASS: exact finite checks; universal claims are not inferred by testing.

@@ -1,0 +1,47 @@
+{
+  "status": "SOLVED",
+  "headline": "Undecidable for finite unital semiring operation tables, with arbitrary and with finite monus targets, even for naturally ordered sources satisfying 3x = 2x.",
+  "scope": "Multiplication may be noncommutative. This does not settle the finite commutative-only case. Injective maps preserve 0, 1, addition and multiplication; no order reflection or source monus preservation is required.",
+  "theorems": {
+    "MonusDecision.reduction": "Bounded finite marked-table reduction from square partial group embeddability, including finite-only targets.",
+    "MonusDecision.oracle_iff": "Reduction in terms of numbered finite input tables.",
+    "MonusDecision.search_correct": "A finite Boolean search relative to a correct embedding oracle decides representability of the square.",
+    "MonusDecision.Example.infinite_required": "One finite naturally ordered capped source embeds into a monus semiring, but not any finite one."
+  },
+  "lean_files": [
+    "lean/Diagram.lean",
+    "lean/Hidden.lean",
+    "lean/Sparse.lean",
+    "lean/Decode.lean",
+    "lean/Count.lean",
+    "lean/Kernel.lean",
+    "lean/Colors.lean",
+    "lean/Patterns.lean",
+    "lean/Defects.lean",
+    "lean/Graded.lean",
+    "lean/Pool.lean",
+    "lean/FiniteSource.lean",
+    "lean/KernelOps.lean",
+    "lean/Layers.lean",
+    "lean/Marks.lean",
+    "lean/Transfer.lean",
+    "lean/Tables.lean",
+    "lean/Oracle.lean",
+    "lean/Checks.lean",
+    "lean/Query.lean",
+    "lean/Separation.lean"
+  ],
+  "verify_cmd": "bash verification/python.sh && (cd lean && lake build) && bash verification/lean.sh",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_reports": 98,
+  "lean_log": "verification/lean-output.txt",
+  "python_log": "verification/python-output.txt",
+  "paper": "paper/main.pdf",
+  "verification_scope": "Lean proves the finite oracle reduction and explicit separation. The external nonrecursiveness theorem (Hirsch–Jackson, author version Lemma 3.4), the meta-computability conclusion and the separate countable presentation argument in section 8 are mathematical prose, not Lean theorems of Turing undecidability."
+}

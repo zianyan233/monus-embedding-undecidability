@@ -1,0 +1,282 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=29mm,right=29mm,headheight=13pt,headsep=8mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{133F5B}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Undecidability of Embedding Finite Semirings in Semirings with Monus},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.09}
+\newcommand{\mi}{\mathbin{\dot{-}}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Emb}{\mathsf{Emb}}
+\newcommand{\Rep}{\mathsf{Rep}}
+\newcommand{\Fin}{\mathsf{fin}}
+\newcommand{\Any}{\mathsf{any}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\capd}{\mathbf D}
+\newcommand{\block}[3]{[#3]_{#1#2}}
+\newcommand{\sct}[2]{\par\vspace{4pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\qend}{\hfill\(\square\)}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Unital semirings and monus}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Algebra and computability\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11pt}{13.8pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 12 December 2026}\par
+\vspace{5pt}
+{\huge\color{ink}\bfseries Undecidability of Embedding Finite\\[4pt]Semirings in Semirings with Monus}\par
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small ORCID 0009-0002-0915-1481}\par
+\vspace{4pt}{\color{accent}\hrule}\vspace{7pt}
+\lead{Abstract.} Given the two full operation tables of a finite unital semiring, can we embed it into a semiring with monus? We prove undecidability for both unrestricted and finite targets, even for naturally ordered inputs satisfying \(3x=2x\). The reduction encodes partial group multiplication by arrows between three layers. The input need not name their inverses. Two noisy upper bounds let monus recover inverses in a quotient, while a grading keeps the input finite even when the representing group is infinite. A concrete partial group gives a finite semiring that admits only infinite targets.
+
+\sct{1}{The two decision problems}
+
+By a semiring we mean a commutative additive monoid with an associative unital multiplication, distributive on both sides, with zero absorbing. \emph{Multiplication need not commute.} Define the natural preorder and, when available, monus by
+\[
+ x\le y\ \Longleftrightarrow\ (\exists z)\ y=x+z,\qquad
+ x\mi y\le z\ \Longleftrightarrow\ x\le y+z.                         \tag{1}
+\]
+A semiring with monus has antisymmetric natural order and such an operation for every pair. There is no condition distributing multiplication over monus.
+
+For \(q\in\{\Any,\Fin\}\), let \(\Emb_q(S)\) mean that there exists an injection from \(S\) to a semiring with monus preserving \(0,1,+,\cdot\), with the target required to be finite only when \(q=\Fin\). The input names no subtraction. The injection preserves natural comparisons, but need not reflect them.
+
+\lead{Theorem 1.} Neither \(\Emb_{\Any}\) nor \(\Emb_{\Fin}\) is decidable on finite tables. This holds on the promise that \(\le\) in the source is antisymmetric and \(x+x+x=x+x\) for every \(x\).
+
+\lead{Theorem 2.} Some finite semiring satisfying the same promise embeds in a semiring with monus but in no finite one.
+
+\lead{Scope.} Aglianò [1, §4.3] asks for a characterization of subreducts. A family of finite obstruction tests [2] answers a structural question; the issue here is whether an algorithm can always stop and return a verdict. We distinguish this from testing (1) on the input carrier itself, which requires only exhaustive finite checks. Internal monus, as in the commutative setting of [3], is sufficient for embedding but not necessary. Neither finite-table theorem is asserted for the commutative-multiplication restriction.
+
+\lead{Related work.} Reductions from groups to embedding problems for finite semigroups have a long history. For example, Hall et al. [6] connect embeddings of finite nilpotent semigroups into finite \(0\)-simple semigroups with universal theories of groups. In our problem the input already has total addition and multiplication. An embedding must make room for the missing additive residual.
+
+\newpage
+\sct{2}{From partial groups to a finite diagram}
+
+\lead{Source problem.} We use the nonrecursiveness theorem of Hirsch and Jackson [4, Definition 3.1 and Lemma 3.4 in the author version]. A finite cancellative square partial group consists of a finite carrier \(A\), a subset \(B\) containing \(e\), and a product \(*\) defined precisely on \(B\times B\), with range \(A\). Its rows and columns have no repetitions, and \(e*s=s*e=s\) for \(s\in B\). The subset \(B\) can be read off from the domain of the row of \(e\).
+
+Let \(\Rep_q(P)\) mean that the square \(P\) admits an injection \(f:A\to G\) into a group satisfying \(f(s*t)=f(s)f(t)\) for \(s,t\in B\), with \(G\) finite for \(q=\Fin\). Undefined products place no constraints on \(G\). The cited lemma makes both these problems undecidable, by choosing respectively all groups and all finite groups. This is our only undecidability input for Theorem 1.
+
+\lead{Why a diagram is needed.} Hirsch and Jackson study representations by binary relations. An embedding here is not required to land in a relation algebra or even in a matrix semiring. We must extract a group from an \emph{arbitrary} monus target. Also, naming both a group generator and its inverse in the finite source could force infinitely many distinct products. Instead, finite auxiliary equations will recover the inverse only after embedding and passing to a quotient.
+
+\lead{Markings.} In a finite semiring \(S\) choose \(T\) and three layers \(i=0,1,2\). Each layer has \(E_i\) and \(H_{i,c}\) for \(c\in C=\ZZ/13\ZZ\), satisfying
+\[
+ E_i^2=E_i,\qquad E_i\le1,\qquad E_i\le\sum_{c\in C} H_{i,c}.    \tag{2}
+\]
+Choose \(L_s:0\to1,\ R_s:1\to2\) for \(s\in B\) and \(D_u:0\to2\) for \(u\in A\) with
+\[
+ L_sR_t=D_{s*t},\qquad u\longmapsto T+D_u\text{ injective}.       \tag{3}
+\]
+For each arrow \(a:i\to j\) choose \(J,Z,M_r,N_r,Q_r\) for \(r\in\{0,1\}\), with \(J,Z\) independent of \(r\). Require
+\[
+\begin{aligned}
+ E_i a&=a=a E_j,      &aT&=E_iT, &Ta&=TE_j,\\
+ E_jJE_i&=J,          &aJ&=aZ+E_i, &aZ&\le T,\\
+ E_jZE_i&=Z,          &Ja&=Za+E_j, &Za&\le T,\\
+ J&\le Z+M_r,         &aM_r&=E_i+N_r, &M_r a&=E_j+Q_r.
+\end{aligned}                                                        \tag{4}
+\]
+Finally, for every \(c,d\in C\), require
+\[
+ (\exists r)\ H_{i,c}N_rH_{i,d}=0,\qquad
+ (\exists r)\ H_{j,c}Q_rH_{j,d}=0.                                \tag{5}
+\]
+The two choices need not agree. Every inequality uses an additive witness in \(S\). In particular we do \emph{not} require \(Z\le J\). The subscripts name slots, not distinct elements unless forced by (2)–(5). Write \(\operatorname{Mark}(P,S)\) for existence of this finite data.
+
+\newpage
+\sct{3}{Recovering a group in any target}
+
+\lead{Lemma 3.} If \(\operatorname{Mark}(P,S)\) and \(\Emb_q(S)\), then \(\Rep_q(P)\).
+
+\lead{Proof.} Pass to the target and keep the same notation for images. All equations, inequalities and the injectivity in (3) persist. Multiplication is monotone on either side: multiply a witnessing additive equality and distribute.
+
+\lead{Splitting the covers.} From \(x\le y+z\), put \(v=x\mi y\) and \(u=x\mi v\). Then \(v\le z,\ v\le x\), and \(u\le y\). Write \(x=v+w\); now \(u\le w\), hence \(u+v\le x\). The reverse inequality follows from (1). Iteration gives \(E_i=\sum_c p_c\) with \(p_c\le H_{i,c}\), for each layer separately. We do not assume these summands orthogonal or named in \(S\).
+
+\lead{Removing the noise.} For an arrow \(a:i\to j\), set \(b=E_j(J\mi Z)E_i\). Multiplying \(J\le Z+(J\mi Z)\) by the two layer units gives \(J\le Z+b\). Also \(J\mi Z\le M_r\) by (4), hence \(b\le M_r\) for both \(r\). For each pair \(c,d\) choose the first witness in (5). Then
+\[
+ p_c\,ab\,p_d\le p_c(E_i+N_r)p_d=p_c E_i p_d,
+\]
+since \(p_cN_rp_d\le H_{i,c}N_rH_{i,d}=0\). Summing proves \(ab=E_iabE_i\le E_i^3=E_i\). The second witnesses give \(ba\le E_j\).
+
+From \(aZ+E_i=aJ\le aZ+ab\), add a remainder for \(aZ\le T\). Combine with \(ab\le E_i\), and similarly on the right:
+\[
+             T+ab=T+E_i,\qquad T+ba=T+E_j.                     \tag{6}
+\]
+This uses no cancellation and no idempotence of \(T\).
+
+\lead{A quotient with actual bijections.} Call \(x\) sparse if \(xT\le T\) and \(Tx\le T\). Products, layer units and forward arrows are sparse. So is \(b\): \(bT=bE_iT=baT\le E_jT\le T\) and \(Tb=TE_jb=Tab\le TE_i\le T\). On sparse elements \(x\sim y\) iff \(T+x=T+y\) is a multiplicative congruence. Indeed, after left multiplication by sparse \(w\), add a remainder for \(wT\le T\); right multiplication is symmetric.
+
+Let \(X_i\) consist of classes with a sparse representative \(x\) satisfying \(E_ix=x\). Left multiplication by \(a\) gives \(X_j\to X_i\), inverted by left multiplication by \(b\) by (6). The \(D_u\) act distinctly on the class of \(E_2\). Writing the same letters for bijections, compose rightmost first and put
+\[
+ g(u)=L_e^{-1}D_uR_e^{-1}\in\Sym(X_1).
+\]
+By (3), \(g(s)=L_e^{-1}L_s=R_sR_e^{-1}\) on \(B\), so \(g(s)g(t)=g(s*t)\). This is injective, and the permutation group is finite if the target is finite. \qend
+
+\newpage
+\sct{4}{A model from a group representation}
+
+Fix a group representation \(f:A\to G\) as in §2. We first construct the markings in a full matrix algebra. Section 5 isolates a finite subsemiring containing the marks and the additive witnesses required for all their inequalities.
+
+\lead{Capped kernels.} Let \(\capd=\{0,1,2\}\) have addition and multiplication of nonnegative integers capped at \(2\). These are semiring operations: recapping after either operation is unchanged by capping the operands. For a family in \(\capd\) define its sum to be \(0\) if every term is zero, \(1\) if a unique term is \(1\) and all others are zero, and \(2\) otherwise.
+
+This sum is invariant under grouping over any partition. For a sum of sums to be \(0\), every summand in every part must vanish; to be \(1\), exactly one part must have exactly one unit summand and all other summands must vanish. These are precisely the direct tests. Multiplication by a scalar commutes with this sum, as is immediate separately for \(0,1,2\). Thus all kernels \(X\times X\to\capd\), with pointwise addition and
+\[
+                     (UV)(x,z)=\sum_{y\in X} U(x,y)V(y,z),
+\]
+form a semiring with the identity kernel \(I\). In particular both bracketings of a triple product count the same double-indexed family. No finite-support hypothesis is used. Order and monus are coordinatewise, witnessed by ordinary truncated subtraction.
+
+Use three-by-three block matrices of these kernels on
+\[
+                 X=G\times\{0,1,2,3\}\times C .
+\]
+The outer matrix semiring likewise has monus. It is finite when \(G\) is finite. Denote a matrix supported in block \(ij\) by \(\block{i}{j}{V}\) for its kernel \(V\). Products in matching blocks multiply the kernels in written order.
+
+\lead{Shifts and colors.} Let \(U\) be the all-ones kernel and \(P_g\) the graph of the shift \((h,b,c)\mapsto(hg,b,c)\). Then \(P_gP_h=P_{gh}\). Call a kernel \emph{coarse} if it depends only on the two colors. Such a kernel is unchanged by left or right multiplication by \(P_g\).
+
+Let \(H_c\) indicate that both colors are \(c\). Let \(K\) indicate that the colors are equal but the points differ. Let \(O\) indicate unequal colors. Then \(\sum_cH_c=I+K\), and \(K+I+O=U\). Use two directed noise kernels \(V_r\) indicating that the target color minus the source color lies in \(R_r\), where
+\[
+            R_0=\{1,2,4,5,6,7\},\qquad R_1=\{3,8,9,10,11,12\}.
+\]
+These partition the nonzero colors, so \(O=V_0+V_1\). For each \(c,d\) there is an \(r\) with \(H_c V_r H_d=0\). In addition,
+\[
+                       R_r+R_s=C\qquad(r,s=0,1).                  \tag{7}
+\]
+This is a finite identity modulo 13, verified by enumerating the 36 pairs in each sumset; the Lean proof checks every source and target color.
+
+\newpage
+\sct{5}{A uniformly bounded finite source}
+
+Let \(n=|A|\) and \(\Lambda=\{1\}\cup f(A)\cup f(A)^{-1}\). A block is allowed if it is a finite sum of basic kernels of its type \(ij\). Every coarse kernel is basic in every type. Also declare basic all kernels of the form
+\[
+     P_g W_1\cdots W_\ell,\qquad W_\nu\in\{K,F_0,F_1\},\qquad
+     F_r=I+V_r,\qquad 0\le\ell\le2,                              \tag{8}
+\]
+where \(g\) is a product of \(m\ge0\) letters of \(\Lambda\) for some \(m\) satisfying
+\[
+                            m+i\le j+3\ell .                     \tag{9}
+\]
+The empty product is permitted. Let \(S\) be all three-by-three matrices with allowed blocks, independently chosen in each position.
+
+\lead{Lemma 4.} \(S\) is a unital subsemiring. It has antisymmetric natural order, satisfies \(3x=2x\), and has cardinality at most \(B(n)\), where
+\[
+        W(n)=3^{169}+13(2n+1)^8,\qquad B(n)=3^{9W(n)}.                 \tag{10}
+\]
+
+\lead{Proof.} Coarse kernels multiply to coarse kernels. More generally, take two coarse kernels and optionally clear each diagonal. For fixed endpoints the compatible middle colors are determined by the endpoint colors. If there is a compatible color, it has at least four points, of which at most two are excluded. At least two positive summands therefore contribute, giving \(2\); otherwise the entry is \(0\). This proves, in particular, that \(K^2\) and both products of \(K\) with any coarse kernel are coarse. The two products with \(K\) agree: the only middle color allowed by \(K\) is the corresponding endpoint color.
+
+Consequently, multiplication on either side by \(K,F_0,F_1\) or a shift preserves coarseness. Also \(K\) commutes with \(F_r\), and shifts commute with all three exceptional factors. By (7), \(V_rV_s\) has every entry \(2\), so \(F_rF_s\) does as well. Thus any word with at least three exceptional factors is coarse: bring two holes or two masks together by commuting \(K\) past masks.
+
+A product of basic terms on matching blocks is now either coarse or another basic term. Indeed, the shift labels concatenate, the exceptional words concatenate, and the inequalities (9) add with the intermediate layer cancelling. The zero kernel is an empty sum and (9) permits \(I\) in every diagonal block. Distributivity gives closure. Natural comparisons persist in the ambient partial order, giving antisymmetry.
+
+There are \(3^{13^2}\) coarse kernels, at most \(1+3+9=13\) exceptional words, and \(m\le8\) by (9). Pad with the group identity to obtain at most \((2n+1)^8\) shift labels. So there are at most \(W(n)\) basic kernels per block. Entrywise capping gives \(3x=2x\); coefficients \(0,1,2\) thus suffice in every sum. This gives at most \(3^{W(n)}\) choices per block. \qend
+
+\newpage
+\sct{6}{The marks and the finite oracle reduction}
+
+\lead{Lemma 5.} The finite semiring \(S\) of §5 admits the marking (2)–(5).
+
+\lead{Proof.} Put \(T=\sum_{i,j}\block{i}{j}{U}\), \(E_i=\block{i}{i}{I}\) and \(H_{i,c}=\block{i}{i}{H_c}\). The other two \(E\)'s witness \(E_i\le1\), and \(\block{i}{i}{K}\) witnesses \(E_i\le\sum_cH_{i,c}\). For a forward arrow of type \(ij\) with label \(u\) take \(a=\block{i}{j}{P_g}\), where \(g=f(u)\). The strict inequality \(i<j\) pays for one letter in (9). Equation (3) follows from \(P_gP_h=P_{gh}\) and the fact that \(U+P_g\) identifies its shift by its entries of value \(2\).
+
+In the following formulas write \(b=P_{g^{-1}}\) for the ambient reverse shift. Use
+\[
+\begin{array}{lll}
+ J=\block{j}{i}{U},&
+ Z=\block{j}{i}{bK+O},&
+ M_r=\block{j}{i}{bF_r},\\[2pt]
+ N_r=\block{i}{i}{V_r},&
+ Q_r=\block{j}{j}{V_r}.&
+\end{array}
+\]
+Even for \(2\to0\), one exceptional factor pays for the reversal and one inverse letter, since \(1+2\le0+3\). Thus the displayed marks belong to \(S\); membership of \(\block{j}{i}{b}\) is neither required nor used.
+
+All corner equations are immediate. The shifts fix \(U\) and \(V_r\) on either side, giving the \(T\) equations and the noise products in (4). Since \(bK+O+b=U\), we have \(aZ+E_i=\block{i}{i}{U}=aJ\) and \(Za+E_j=\block{j}{j}{U}=Ja\). The missing identity block and the other eight all-ones blocks witness the slack inequalities. Finally \(Z+M_r=J+\block{j}{i}{V_r}\), giving an internal witness for the upper bound. The color sandwiches in §4 prove (5). \qend
+
+\lead{Proof of Theorem 1.} For a square \(P\), enumerate all numbered full tables of size at most \(B(n)\), including the two constants. Discard those failing any semiring law, antisymmetry or \(3x=2x\). Compute each natural comparison by searching the table for an additive remainder. Keep a table exactly when a finite assignment to (2)–(5) exists. This list is computed without a group model or oracle.
+
+Ask the \(\Emb_q\) oracle about the surviving \emph{unmarked} tables and take the disjunction. By Lemma 3 any yes answer yields \(\Rep_q(P)\). Conversely, Lemmas 4 and 5 produce a table on the list whenever \(\Rep_q(P)\) holds; its ambient matrix semiring is an admissible target, finite in the finite-group case. The unknown coincidences among group words cause no problem: the entire witnessing table occurs under some numbering. This is a finite, nonadaptive disjunctive truth-table reduction, not an efficient construction. A decider would contradict [4, Lemma 3.4]. \qend
+
+\newpage
+\sct{7}{A single finite input requiring an infinite target}
+
+\lead{Proof of Theorem 2.} Hirsch and Jackson [4, Example 3.5] give a partial-group separation using Higman's group. For a self-contained witness we use instead the classical Baumslag–Solitar relation [5]. No assertion of minimality or priority for a group example is intended.
+
+On \(\ZZ^2\) put \(a(x,y)=(x+1,y)\). Write \(x=2q+b\) with \(b\in\{0,1\}\) and \(2y+b=3v+i\) with \(i\in\{0,1,2\}\). Define
+\[
+                          t(x,y)=(3q+i,v).
+\]
+This is bijective: divide the new first coordinate by \(3\) to recover \(q,i\), then divide \(3v+i\) by \(2\) to recover \(y,b\). We use Euclidean remainders even on negative inputs. Put \(g=tat^{-1}\), composing maps rightmost first. Directly
+\[
+          ta^2=a^3t,\qquad gt=ta,\qquad
+          ga(0,0)=(3,0)\ne(2,0)=ag(0,0).                          \tag{11}
+\]
+
+Take \(B=\{1,a,a^2,a^3,t,g\}\) and \(A=BB\) inside the permutation group, defining products exactly on \(B\times B\). This square embeds by construction. In any injective group realization let \(x,y,z\) be the images of \(a,g,t\). The products forming \(a^2,a^3\) are among the specified pairs. Thus (11) forces \(zx^2=x^3z,\ yz=zx,\ yx\ne xy\).
+
+If the realizing group is finite, write \(m=\operatorname{ord}(x)\). Since \(y=zxz^{-1}\), \(y^m=1\), and \(y^2=x^3\). If \(m=2q\), then \(x^q=x^{3q}=y^{2q}=1\), contrary to \(0<q<m\). If \(m=2q+1\), then \(y=y^{2(q+1)}=(x^3)^{q+1}\), contradicting \(yx\ne xy\). Hence no finite group works.
+
+Apply §§4–6 to the concrete permutation realization. This gives a single finite marked \(S\) with \(\Emb_{\Any}(S)\). A finite target for that same \(S\) would give a finite group realization by Lemma 3, a contradiction. \qend
+
+\lead{Finite data for (11).} Here is the square, with labels \(0,\ldots,5\) corresponding in order to the displayed members of \(B\). The remaining labels designate distinct products.
+\[
+\begin{array}{c|rrrrrr}
+ *&0&1&2&3&4&5\\\hline
+ 0&0&1&2&3&4&5\\
+ 1&1&2&3&6&7&8\\
+ 2&2&3&6&9&10&11\\
+ 3&3&6&9&12&13&14\\
+ 4&4&15&13&16&17&18\\
+ 5&5&19&20&14&15&3
+\end{array}
+\]
+The 21 labels count the partial-group carrier, not the elements of \(S\). The proof uses (11) and does not depend on the enumeration. The accompanying code certifies this square without enumerating the much larger semiring.
+
+\newpage
+\sct{8}{What the two decisions imply}
+
+\lead{Opposite directions of semidecidability.} \(\Emb_{\Fin}\) is recursively enumerable: enumerate finite target tables and test (1) and all injections. In contrast, \(\Emb_{\Any}\) is co-recursively enumerable. Add a constant for each source element to the first-order axioms for a semiring with monus, using (1) with the natural comparison defined existentially. Include the full input diagram of \(0,1,+,\cdot\) and disequalities for distinct constants. A model is precisely an embedding witness. By completeness, searching for a derivation of contradiction halts exactly on negative inputs. The same conclusion follows from finite obstructions [2].
+
+Consequently neither search admits a complementary semidecision on the promise of Theorem 1. In particular, there is no computable upper bound in the source size on the smallest successful finite target for finite-target yes instances. Nor can any effective family of unrestricted-target obstructions with finitely checkable bounded stages admit a computable sufficient stage for all no instances of a given size. Either bound would give a decision algorithm. The huge \(B(n)\) in (10) bounds \emph{input} tables in a reduction; it bounds neither targets nor obstruction lengths.
+
+\lead{Two further consequences.} Every target of a promised embedding satisfies \(3x=2x\) automatically: transport \(1+1+1=1+1\) and multiply by \(x\). Also, semirings with monus fail the finite embeddability property for finite partial subalgebras [7]. In an infinite witness to Theorem 2, restrict to the image of \(S\), keeping the induced partial monus. Even ignoring all monus values, this finite part cannot embed in a finite member of the class.
+
+\lead{Different input model: countable commutative operations.} This paragraph concerns programs for total operations and decidable equality, not finite tables. Let \(C_2=\{0,1,T\}\) have arithmetic capped at \(2=T\). Extend it to the four-element commutative semiring \(D=\{0,1,a,T\}\) with all nonzero sums \(T\), \(a^2=1\), and \(T\) absorbing nonzero factors. The order is a diamond. By [2, Theorem C] it does not embed even in an arbitrary monus semiring: \(a^2\ne a\) and there is no least supplement of \(1\) dominating \(a\), since both \(1,a\) qualify but \(0\) does not. There is a unital retraction \(D\to C_2\) taking \(a\mapsto1\).
+
+Given a machine, take coordinate \(i\) to be \(D\) if it has halted within \(i\) steps, and \(C_2\) otherwise. Use coordinatewise operations on sequences eventually constant at a value in \(C_2\). The tail and the sorted list of its finite exceptions are canonical codes. Membership uses only bounded simulations, and operations need inspect only the union of the exception lists. The codes form a decidable infinite set, so can be renumbered computably by natural numbers. Antisymmetry follows from the product order.
+
+If the machine never halts, truncated subtraction also preserves eventual constancy, giving internal monus. If it halts, embed \(D\) by identity at one \(D\) coordinate and the retraction elsewhere. This forbids any monus embedding. Thus even on these promised computable commutative presentations, nonhalting reduces to embeddability. This argument says nothing about finite commutative tables.
+
+\newpage
+\sct{9}{Verification and scope}
+
+\lead{Kernel-checked reduction.} The accompanying Lean 4.33.1 project uses Mathlib at the pinned v4.33.1 revision. In the namespace \texttt{MonusDecision}, \texttt{reduction} proves the bounded marked-table equivalence. The proof allows groups and targets at any fixed universe level. The finite input can always be relabelled over an initial segment of the natural numbers. Thus no universe assumption imposes a small finite bound on the ambient structures.
+
+\texttt{oracle\_iff} gives a finite disjunction over raw tables. \texttt{search\_correct} verifies that a Boolean search, supplied with any correct test on legal unmarked tables, answers the square problem. The two target conventions are the values \texttt{False} and \texttt{True} of the finite-only flag. The search code uses finite enumerations; we do not attempt to execute the astronomical bound (10). We invoke [4, Lemma 3.4] externally and reason in the usual computation model in prose. We make no claim that Lean contains a proof of that lemma or of Turing undecidability from first principles.
+
+\lead{Kernel-checked separation.} \texttt{Example.infinite\_required} proves Theorem 2, including the permutation formulas and the impossibility of a finite group for the same square. The discussion in §8 is in prose.
+
+\lead{Arithmetic checks.} Independent Python calculations use capped entries represented by two bits, with distinct implementations for cyclic and noncommuting examples. For the table of §7 the script compares words on a \(12\)-by-\(18\) rectangle \emph{and} their translation increments. At each prefix, if \(h\) counts occurrences of \(t\) minus \(t^{-1}\) in application order, the two increments are \(12(3/2)^h\) and \(18(2/3)^h\) along their respective axes. For every word in this check they are integral at all prefixes. Immediately before a \(t\) step this entails divisibility by \(2,3\) respectively, preserving both remainders; for \(t^{-1}\) interchange these divisors. Induction therefore extends equality of the signatures to the whole integer lattice, including negative coordinates.
+
+{\small
+\lead{References.}\par
+[1] G. Badia et al., eds. \emph{Semirings in Databases, Automata, and Logic}. Dagstuhl Reports 15(2), 89–109 (2025), \href{https://doi.org/10.4230/DagRep.15.2.89}{doi:10.4230/DagRep.15.2.89}. P. Aglianò, §4.3, pp. 105–106.\par
+[2] Y. Wang. \href{https://github.com/zianyan233/monus-semiring-embedding}{\emph{Finite Threshold Tests for Monus Extensions of Semirings}}. Research note and formalization, 2026. In particular, Theorem C.\par
+[3] F. Geerts and A. Poggi. On database query languages for K-relations. \emph{J. Applied Logic} 8, 173–185 (2010), \href{https://doi.org/10.1016/j.jal.2009.09.001}{doi:10.1016/j.jal.2009.09.001}.\par
+[4] R. Hirsch and M. Jackson. Undecidability of representability as binary relations. \emph{J. Symbolic Logic} 77(4), 1211–1244 (2012), \href{https://doi.org/10.2178/jsl.7704090}{doi:10.2178/jsl.7704090}. Numbering from the \href{https://discovery.ucl.ac.uk/id/eprint/1330692/1/InjUndecidJSLc.pdf}{author version}, pp. 10–13.\par
+[5] G. Baumslag and D. Solitar. Some two-generator one-relator non-Hopfian groups. \emph{Bull. Amer. Math. Soc.} 68, 199–201 (1962), \href{https://doi.org/10.1090/S0002-9904-1962-10745-9}{doi:10.1090/S0002-9904-1962-10745-9}.\par
+[6] T. E. Hall et al. \href{https://www.sciencedirect.com/science/article/pii/S0022404996000503}{Algorithmic problems for finite groups and finite \(0\)-simple semigroups}. \emph{J. Pure Appl. Algebra} 119(1), 75–96 (1997).\par
+[7] N. Galatos and P. Jipsen. Residuated frames with applications to decidability. \emph{Trans. Amer. Math. Soc.} 365, 1219–1249 (2013), \href{https://doi.org/10.1090/S0002-9947-2012-05573-5}{doi:10.1090/S0002-9947-2012-05573-5}.\par
+\lead{Disclosure.} The proof, formalization, code and manuscript were developed with substantial AI assistance. Kernel verification is not peer review or verification of priority.}
+\end{document}

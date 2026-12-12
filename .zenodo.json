@@ -1,0 +1,15 @@
+{
+  "title": "Undecidability of Embedding Finite Semirings in Semirings with Monus",
+  "description": "For finite naturally ordered unital semirings presented by full operation tables, deciding embeddability into a semiring with monus is undecidable, both with unrestricted targets and with finite targets. The proof encodes a finite partial group diagram and constructs a finite source requiring an infinite target. Multiplication need not commute; no claim is made about finite commutative-only inputs. AI tools assisted exploration, writing, and formal verification. This preprint is not represented as peer reviewed.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ]
+}

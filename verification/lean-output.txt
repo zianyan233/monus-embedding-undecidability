@@ -1,0 +1,122 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking Diagram
+'MonusDecision.compare' does not depend on any axioms
+'MonusDecision.Mark.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Hidden
+'MonusDecision.split' depends on axioms: [propext, Quot.sound]
+'MonusDecision.cover_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Arrow.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Arrow.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Arrow.hardL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Arrow.hardR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Arrow.cancelL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Arrow.cancelR' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sparse
+'MonusDecision.Sparse.mul' does not depend on any axioms
+'MonusDecision.Sparse.left' depends on axioms: [propext, Quot.sound]
+'MonusDecision.Sparse.right' depends on axioms: [propext, Quot.sound]
+'MonusDecision.Arrow.hidden_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Point.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Arrow.bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Arrow.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Arrow.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Decode
+'MonusDecision.Mark.code_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Mark.code_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Mark.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Mark.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Mark.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Count
+'MonusDecision.Digit.total_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Digit.total_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Digit.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Kernel
+'MonusDecision.Kernel.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Kernel.instSemiring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Kernel.instOrderedSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Kernel.times2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Colors
+'MonusDecision.Block.full' depends on axioms: [propext, Quot.sound]
+'MonusDecision.Block.hole_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.perm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Patterns
+'MonusDecision.Block.field_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.coarse_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Defects
+'MonusDecision.Block.coarse_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.token_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.token_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Graded
+'MonusDecision.Block.ball_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.basic_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.span_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.reverse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.reverse_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pool
+'MonusDecision.Block.pool_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.pool_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.combos_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.combos_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.palette_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteSource
+'MonusDecision.Block.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.tableNatural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.table_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.ambientMonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KernelOps
+'MonusDecision.Block.sum_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.mark_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.plug_noisy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.plug_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.plug_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.mask_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.mask_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Layers
+'MonusDecision.Block.E_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.J_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.E_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.go_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.all_go' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Marks
+'MonusDecision.Block.plug_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.plug_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Block.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transfer
+'MonusDecision.nodes_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.ambient_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.source_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.forward_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.decode_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tables
+'MonusDecision.Raw.encode_laws' depends on axioms: [propext, Quot.sound]
+'MonusDecision.Raw.renumber' depends on axioms: [Quot.sound]
+'MonusDecision.Raw.interpret' depends on axioms: [Quot.sound]
+Checking Oracle
+'MonusDecision.finite_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Target.pullback' depends on axioms: [propext, Quot.sound]
+'MonusDecision.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.oracle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Checks
+'MonusDecision.Raw.laws_iff' does not depend on any axioms
+'MonusDecision.Test.readLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Test.arrow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Query
+'MonusDecision.Test.mark_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.ask_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.search_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Separation
+'MonusDecision.Example.conjugacy' depends on axioms: [propext, Quot.sound]
+'MonusDecision.Example.fail' depends on axioms: [propext, Quot.sound]
+'MonusDecision.Example.finite_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Example.not_finite_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Example.infinite_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 21 modules; 98 axiom reports; fresh local objects.
